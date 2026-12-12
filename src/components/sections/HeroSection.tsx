@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { ArrowDown, ExternalLink, FileText, FastForward } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { useInViewport } from "@/hooks/useInViewport";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { LoadingIndicator } from "@/components/ui/LoadingIndicator";
@@ -27,6 +28,8 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenResumeNotice }: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inViewport = useInViewport(sectionRef);
   const reducedMotion = useReducedMotion();
   const [introSkipped, setIntroSkipped] = useState(false);
   const [titleVisible, setTitleVisible] = useState(false);
@@ -55,13 +58,18 @@ export function HeroSection({ onOpenResumeNotice }: HeroSectionProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-label="Intelligent Core Hero"
       className="relative flex min-h-screen w-full items-end overflow-hidden bg-[#050608] pt-24 pb-14 sm:items-center sm:pb-16"
     >
       {/* 3D Interactive Processor Canvas */}
-      <div className="absolute inset-0 z-0">
-        <HeroCanvas introSkipped={introSkipped} callbacks={callbacks} />
+      <div className="absolute inset-0 z-0" style={{ touchAction: "pan-y" }}>
+        <HeroCanvas
+          introSkipped={introSkipped}
+          inViewport={inViewport}
+          callbacks={callbacks}
+        />
       </div>
 
       {/* Subtle directional vignette for legibility without obscuring the 3D core */}

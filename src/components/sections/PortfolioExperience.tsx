@@ -6,6 +6,8 @@ import { Navbar } from "@/components/ui/Navbar";
 import { RecruiterQuickView } from "@/components/ui/RecruiterQuickView";
 import { ResumeNoticeModal } from "@/components/ui/ResumeNoticeModal";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { SkillsSection } from "@/components/sections/SkillsSection";
 import { FuturePlaceholders } from "@/components/sections/FuturePlaceholders";
 
 export function PortfolioExperience() {
@@ -18,6 +20,8 @@ export function PortfolioExperience() {
 
       <main id="main-content" className="flex-1">
         <HeroSection onOpenResumeNotice={() => setResumeNoticeOpen(true)} />
+        <AboutSection />
+        <SkillsSection />
         <FuturePlaceholders onOpenQuickView={() => setQuickViewOpen(true)} />
       </main>
 
@@ -26,7 +30,7 @@ export function PortfolioExperience() {
           <p className="font-mono tracking-wider">
             {PORTFOLIO_DATA.brand} — {PORTFOLIO_DATA.name}
           </p>
-          <p>Phase 1 · Intelligent Core Foundation</p>
+          <p>Phase 2 · Developer Room & Hardware Architecture</p>
         </div>
       </footer>
 

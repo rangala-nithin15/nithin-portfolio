@@ -14,65 +14,6 @@ interface FuturePlaceholdersProps {
 export function FuturePlaceholders({ onOpenQuickView }: FuturePlaceholdersProps) {
   return (
     <>
-      {/* About */}
-      <SectionShell
-        id="about"
-        eyebrow="01 // Profile"
-        title="Engineering Foundation"
-        phaseBadge="Phase 2 — Developer Room"
-      >
-        <Reveal>
-          <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <BodyText>{PORTFOLIO_DATA.summary}</BodyText>
-            </div>
-            <div className="rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015] p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00D9FF]">
-                Education
-              </p>
-              <h3 className="mt-2 font-medium text-[#F5F5F5]">
-                {PORTFOLIO_DATA.education.institution}
-              </h3>
-              <p className="mt-1 text-xs text-[#C0C7D1]">
-                {PORTFOLIO_DATA.education.degree}
-              </p>
-              <div className="mt-3 flex items-center justify-between font-mono text-xs text-[#8B95A5]">
-                <span>{PORTFOLIO_DATA.education.period}</span>
-                <span className="text-[#00D9FF]">
-                  CGPA {PORTFOLIO_DATA.education.cgpa}
-                </span>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </SectionShell>
-
-      {/* Skills */}
-      <SectionShell
-        id="skills"
-        eyebrow="02 // Capabilities"
-        title="Technical Skills"
-        phaseBadge="Phase 2 — Interactive Workstation"
-      >
-        <Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PORTFOLIO_DATA.skills.map((group) => (
-              <div
-                key={group.category}
-                className="rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015] p-5"
-              >
-                <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[#00D9FF]">
-                  {group.category}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#C0C7D1]">
-                  {group.items.join(" · ")}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </SectionShell>
-
       {/* Experience */}
       <SectionShell
         id="experience"

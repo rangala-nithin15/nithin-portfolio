@@ -34,10 +34,15 @@ class CanvasErrorBoundary extends Component<
 
 interface HeroCanvasProps {
   introSkipped: boolean;
+  inViewport?: boolean;
   callbacks: IntroStageCallbacks;
 }
 
-export function HeroCanvas({ introSkipped, callbacks }: HeroCanvasProps) {
+export function HeroCanvas({
+  introSkipped,
+  inViewport = true,
+  callbacks,
+}: HeroCanvasProps) {
   const [webglSupported] = useState<boolean>(() => isWebGLAvailable());
   const { isMobile, maxDpr, particleCount, shadowsEnabled } =
     useDeviceCapabilities();
@@ -52,6 +57,7 @@ export function HeroCanvas({ introSkipped, callbacks }: HeroCanvasProps) {
   return (
     <CanvasErrorBoundary fallback={<WebGLFallback />}>
       <Canvas
+        frameloop={inViewport ? "always" : "never"}
         shadows={shadowsEnabled}
         dpr={dpr}
         camera={{ position: [1.1, 3.6, 6.2], fov: 42, near: 0.1, far: 40 }}

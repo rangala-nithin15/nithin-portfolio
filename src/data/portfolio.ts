@@ -28,6 +28,46 @@ export interface Certification {
   issuer: string;
 }
 
+export type RoomHotspotId =
+  | "developer"
+  | "bookshelf"
+  | "monitors"
+  | "workbench"
+  | "laptop";
+
+export interface RoomHotspot {
+  id: RoomHotspotId;
+  label: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  details: string[];
+  position: [number, number, number];
+  cameraOffset: [number, number, number];
+  lookAt: [number, number, number];
+}
+
+export type HardwareComponentId =
+  | "cpu"
+  | "motherboard"
+  | "gpu"
+  | "ssd"
+  | "ram"
+  | "microcontroller"
+  | "network"
+  | "cooling";
+
+export interface SkillHardwareNode {
+  id: HardwareComponentId;
+  hardwareName: string;
+  category: string;
+  description: string;
+  skills: string[];
+  assembledPos: [number, number, number];
+  explodedPos: [number, number, number];
+  focusCamera: [number, number, number];
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home", href: "#home" },
   { id: "about", label: "About", href: "#about" },
@@ -189,3 +229,183 @@ export const PORTFOLIO_DATA = {
     },
   ] satisfies Certification[],
 } as const;
+
+export const ABOUT_HOTSPOTS: RoomHotspot[] = [
+  {
+    id: "developer",
+    label: "Developer",
+    eyebrow: "Personal Introduction",
+    title: "Rangala Nithin — Engineering Mindset",
+    description:
+      "Computer Science undergraduate focused on building practical software systems that connect full-stack web engineering, computer vision, and embedded hardware.",
+    details: [
+      "B.E. Computer Science and Engineering (2024 – 2028)",
+      "Three software development internships across IoT R&D and web development",
+      "Targeting software engineering and full-stack developer placement roles",
+    ],
+    position: [-0.25, 1.55, 0.25],
+    cameraOffset: [2.8, 2.5, 3.2],
+    lookAt: [-0.2, 1.0, 0.1],
+  },
+  {
+    id: "bookshelf",
+    label: "Bookshelf",
+    eyebrow: "Education & Fundamentals",
+    title: "St. Joseph's Institute of Technology, Chennai",
+    description:
+      "Building a solid computer science foundation in data structures, algorithms, object-oriented programming, and database management systems.",
+    details: [
+      "Degree: B.E. Computer Science and Engineering (2024 – 2028)",
+      "Current CGPA: 7.24 / 10",
+      "NPTEL Elite Certifications in DBMS and Python for Data Science",
+    ],
+    position: [-1.75, 1.85, -1.45],
+    cameraOffset: [1.8, 2.7, 2.6],
+    lookAt: [-1.6, 1.4, -1.3],
+  },
+  {
+    id: "monitors",
+    label: "Monitors",
+    eyebrow: "Software Development",
+    title: "Full-Stack Web & Application Architecture",
+    description:
+      "Designing responsive interfaces and backend APIs using React.js, Node.js, HTML5, CSS3, MongoDB, and MySQL.",
+    details: [
+      "Built an AI-powered Tamil technical education platform and AI resume builder SaaS",
+      "Web Development Intern at Novacis Digital Pvt. Ltd. (Dec 2025)",
+      "Software Developer Intern at DreamPi Technologies (Jun 2026 – Jul 2026)",
+    ],
+    position: [-0.15, 1.45, -1.05],
+    cameraOffset: [2.2, 2.3, 2.4],
+    lookAt: [-0.15, 1.25, -1.0],
+  },
+  {
+    id: "workbench",
+    label: "Workbench",
+    eyebrow: "IoT & Computer Vision",
+    title: "Embedded Systems & Real-Time Vision",
+    description:
+      "Integrating ESP32 microcontrollers and ultrasonic/hardware sensors with Python, OpenCV, and MediaPipe pipelines.",
+    details: [
+      "R&D Intern (IoT) at OASYS Cybernetics Pvt. Ltd. on the Smart Timer project",
+      "Built Blind Navigation System (2nd Prize, National Hackathon)",
+      "Built IoT Hand Gesture Control System with ESP32 4-channel relay",
+    ],
+    position: [1.55, 1.15, -0.55],
+    cameraOffset: [3.6, 2.4, 2.4],
+    lookAt: [1.35, 0.95, -0.55],
+  },
+  {
+    id: "laptop",
+    label: "Laptop",
+    eyebrow: "Applied Projects",
+    title: "Rapid Prototyping & Hackathon Delivery",
+    description:
+      "Translating engineering ideas into working prototypes across national hackathons, college symposiums, and real-time analytics dashboards.",
+    details: [
+      "Ocean Hazard Reporting & Social Media Analytics (Node.js, MongoDB, GPS)",
+      "1st Place at Sri Sai Ram College of Engineering Symposium",
+      "1st Place IoT Innovation Project at St. Joseph's Institute of Technology",
+    ],
+    position: [0.95, 1.12, 0.55],
+    cameraOffset: [3.1, 2.3, 2.9],
+    lookAt: [0.85, 0.92, 0.45],
+  },
+];
+
+export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
+  {
+    id: "cpu",
+    hardwareName: "CPU Core",
+    category: "Programming Languages",
+    description:
+      "Core multi-paradigm programming languages used across web applications, algorithmic problem solving, and embedded firmware.",
+    skills: ["Python", "JavaScript", "C", "Java", "C++"],
+    assembledPos: [0, 0.28, 0],
+    explodedPos: [0, 1.55, 0],
+    focusCamera: [2.4, 2.6, 2.9],
+  },
+  {
+    id: "motherboard",
+    hardwareName: "Motherboard",
+    category: "Full-Stack Development",
+    description:
+      "Frontend and backend web technologies forming the structural backbone of modern web applications.",
+    skills: ["HTML5", "CSS3", "React.js", "Node.js"],
+    assembledPos: [0, 0, 0],
+    explodedPos: [0, -0.65, 0],
+    focusCamera: [3.6, 2.8, 3.8],
+  },
+  {
+    id: "gpu",
+    hardwareName: "GPU Module",
+    category: "AI & Computer Vision",
+    description:
+      "Real-time visual processing pipelines for gesture recognition, obstacle detection, and applied computer vision.",
+    skills: ["OpenCV", "MediaPipe"],
+    assembledPos: [-0.95, 0.45, 0.65],
+    explodedPos: [-2.25, 0.75, 1.25],
+    focusCamera: [-0.4, 2.1, 3.8],
+  },
+  {
+    id: "ssd",
+    hardwareName: "NVMe SSD",
+    category: "Databases",
+    description:
+      "Relational and document data modeling for analytics dashboards, reporting pipelines, and persistent web services.",
+    skills: ["MongoDB", "MySQL", "SQL"],
+    assembledPos: [0.95, 0.18, 0.75],
+    explodedPos: [2.05, 0.15, 1.35],
+    focusCamera: [3.6, 1.8, 3.4],
+  },
+  {
+    id: "ram",
+    hardwareName: "RAM Modules",
+    category: "CS Fundamentals",
+    description:
+      "Core computer science concepts supporting efficient software design, problem solving, and system reliability.",
+    skills: [
+      "Data Structures",
+      "Algorithms",
+      "OOP",
+      "DBMS",
+      "Software Development",
+    ],
+    assembledPos: [0.95, 0.35, -0.35],
+    explodedPos: [2.15, 0.95, -0.65],
+    focusCamera: [3.8, 2.2, 2.2],
+  },
+  {
+    id: "microcontroller",
+    hardwareName: "Microcontroller",
+    category: "IoT & Embedded Systems",
+    description:
+      "Hardware-software integration connecting microcontrollers and physical sensors with real-time software logic.",
+    skills: ["ESP32", "Arduino", "Embedded Systems", "Sensor Integration"],
+    assembledPos: [-1.1, 0.2, -0.65],
+    explodedPos: [-2.2, 0.25, -1.2],
+    focusCamera: [-0.8, 2.0, 2.5],
+  },
+  {
+    id: "network",
+    hardwareName: "Network Module",
+    category: "APIs & Collaboration",
+    description:
+      "Version control workflows and API testing tools for collaborative engineering and backend service validation.",
+    skills: ["Git", "GitHub", "Postman"],
+    assembledPos: [-0.25, 0.22, -1.15],
+    explodedPos: [-0.35, 0.6, -2.1],
+    focusCamera: [2.1, 2.2, 1.9],
+  },
+  {
+    id: "cooling",
+    hardwareName: "Developer Terminal & Cooling",
+    category: "Development Tools",
+    description:
+      "Primary IDEs and tooling environments used for full-stack development and microcontroller firmware flashing.",
+    skills: ["VS Code", "Arduino IDE"],
+    assembledPos: [0, 0.72, 0],
+    explodedPos: [0, 2.0, 0],
+    focusCamera: [2.6, 3.0, 3.2],
+  },
+];
