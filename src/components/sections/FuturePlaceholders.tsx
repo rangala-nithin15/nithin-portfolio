@@ -14,38 +14,6 @@ interface FuturePlaceholdersProps {
 export function FuturePlaceholders({ onOpenQuickView }: FuturePlaceholdersProps) {
   return (
     <>
-      {/* Experience */}
-      <SectionShell
-        id="experience"
-        eyebrow="03 // Trajectory"
-        title="Internship Experience"
-        phaseBadge="Phase 3 — 3D Career Staircase"
-      >
-        <Reveal>
-          <div className="grid gap-4 md:grid-cols-3">
-            {PORTFOLIO_DATA.internships.map((item) => (
-              <article
-                key={`${item.company}-${item.period}`}
-                className="flex flex-col justify-between rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015] p-5"
-              >
-                <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#00D9FF]">
-                    {item.period}
-                  </span>
-                  <h3 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#F5F5F5]">
-                    {item.role}
-                  </h3>
-                  <p className="mt-1 text-xs text-[#C0C7D1]">{item.company}</p>
-                </div>
-                <p className="mt-4 text-xs leading-relaxed text-[#8B95A5]">
-                  {item.highlights[0]}
-                </p>
-              </article>
-            ))}
-          </div>
-        </Reveal>
-      </SectionShell>
-
       {/* Projects */}
       <SectionShell
         id="projects"

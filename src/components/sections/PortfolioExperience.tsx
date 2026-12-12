@@ -8,6 +8,7 @@ import { ResumeNoticeModal } from "@/components/ui/ResumeNoticeModal";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { FuturePlaceholders } from "@/components/sections/FuturePlaceholders";
 
 export function PortfolioExperience() {
@@ -22,6 +23,7 @@ export function PortfolioExperience() {
         <HeroSection onOpenResumeNotice={() => setResumeNoticeOpen(true)} />
         <AboutSection />
         <SkillsSection />
+        <ExperienceSection />
         <FuturePlaceholders onOpenQuickView={() => setQuickViewOpen(true)} />
       </main>
 
@@ -30,7 +32,7 @@ export function PortfolioExperience() {
           <p className="font-mono tracking-wider">
             {PORTFOLIO_DATA.brand} — {PORTFOLIO_DATA.name}
           </p>
-          <p>Phase 2 · Developer Room & Hardware Architecture</p>
+          <p>Phase 3 · Cinematic Career Staircase</p>
         </div>
       </footer>
 

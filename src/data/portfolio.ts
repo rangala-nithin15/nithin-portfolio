@@ -68,6 +68,30 @@ export interface SkillHardwareNode {
   focusCamera: [number, number, number];
 }
 
+export type CareerMilestoneId =
+  | "education"
+  | "oasys"
+  | "novacis"
+  | "dreampi"
+  | "future";
+
+export interface CareerMilestone {
+  id: CareerMilestoneId;
+  stepNumber: string;
+  organization: string;
+  shortName: string;
+  monogram: string;
+  role: string;
+  period: string;
+  summary: string;
+  responsibilities: string[];
+  technologies: string[];
+  accentColor: string;
+  isAspiration?: boolean;
+  positionX: number;
+  height: number;
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home", href: "#home" },
   { id: "about", label: "About", href: "#about" },
@@ -407,5 +431,106 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
     assembledPos: [0, 0.72, 0],
     explodedPos: [0, 2.0, 0],
     focusCamera: [2.6, 3.0, 3.2],
+  },
+];
+
+export const CAREER_MILESTONES: CareerMilestone[] = [
+  {
+    id: "education",
+    stepNumber: "01",
+    organization: "St. Joseph's Institute of Technology, Chennai",
+    shortName: "St. Joseph's",
+    monogram: "SJ",
+    role: "B.E. Computer Science & Engineering",
+    period: "2024 – 2028",
+    summary:
+      "Building a strong engineering foundation in computer science fundamentals, algorithms, databases, and full-stack software development (CGPA: 7.24 / 10).",
+    responsibilities: [
+      "Core coursework in Data Structures, Algorithms, Object-Oriented Programming, and Database Management Systems.",
+      "Earned NPTEL Elite Certificates in DBMS and Python for Data Science.",
+      "Built applied hackathon and symposium projects combining computer vision and IoT.",
+    ],
+    technologies: ["Python", "Java", "C", "C++", "DSA", "DBMS"],
+    accentColor: "#00D9FF",
+    positionX: -5.6,
+    height: 1.15,
+  },
+  {
+    id: "oasys",
+    stepNumber: "02",
+    organization: "OASYS Cybernetics Pvt. Ltd.",
+    shortName: "OASYS Cybernetics",
+    monogram: "OC",
+    role: "Research & Development Intern (IoT)",
+    period: "Jun 2025",
+    summary:
+      "First industry R&D internship working on embedded systems, microcontroller prototyping, and real-time sensor integration.",
+    responsibilities: [
+      'Contributed to the R&D team\'s "Smart Timer" project, working on embedded systems and microcontroller-based prototyping.',
+      "Assisted with sensor integration and prototype development for real-time IoT applications.",
+    ],
+    technologies: ["Embedded Systems", "Microcontrollers", "Sensor Integration", "IoT"],
+    accentColor: "#10B981",
+    positionX: -2.8,
+    height: 1.85,
+  },
+  {
+    id: "novacis",
+    stepNumber: "03",
+    organization: "Novacis Digital Pvt. Ltd.",
+    shortName: "Novacis Digital",
+    monogram: "ND",
+    role: "Web Development Intern",
+    period: "Dec 2025",
+    summary:
+      "Frontend engineering internship focused on building responsive web interfaces and translating design specifications into functional UI components.",
+    responsibilities: [
+      "Developed responsive user interfaces using HTML and CSS as part of ongoing frontend development tasks.",
+      "Collaborated with the development team on web development tasks, translating design requirements into functional UI components.",
+    ],
+    technologies: ["HTML5", "CSS3", "Responsive UI", "Frontend Collaboration"],
+    accentColor: "#8B5CF6",
+    positionX: 0,
+    height: 2.65,
+  },
+  {
+    id: "dreampi",
+    stepNumber: "04",
+    organization: "DreamPi Technologies (Draxel Product Innovations)",
+    shortName: "DreamPi Tech",
+    monogram: "DP",
+    role: "Software Developer Intern",
+    period: "Jun 2026 – Jul 2026",
+    summary:
+      "Software engineering internship supporting product development cycles, feature implementation, and structured testing and validation.",
+    responsibilities: [
+      "Contributed to ongoing product development initiatives as part of the engineering team, supporting feature implementation across development cycles.",
+      "Assisted with testing and validation tasks, following established software engineering practices to maintain code quality.",
+    ],
+    technologies: ["Software Engineering", "Feature Implementation", "Testing & Validation"],
+    accentColor: "#3B82F6",
+    positionX: 2.8,
+    height: 3.55,
+  },
+  {
+    id: "future",
+    stepNumber: "05",
+    organization: "Target Career Direction",
+    shortName: "Future Direction",
+    monogram: "NEXT",
+    role: "Software & Intelligent Systems Engineer",
+    period: "Aspiration · 2028+",
+    summary:
+      "Career aspiration (not an existing employment position): contributing to production engineering teams building scalable full-stack, computer vision, and intelligent hardware systems.",
+    responsibilities: [
+      "Deliver reliable, maintainable full-stack web applications and backend services.",
+      "Bridge applied AI/computer vision pipelines with real-world software and hardware systems.",
+      "Continue growing through collaborative product engineering and continuous learning.",
+    ],
+    technologies: ["Full-Stack Systems", "React.js", "Node.js", "Python", "Computer Vision"],
+    accentColor: "#F59E0B",
+    isAspiration: true,
+    positionX: 5.6,
+    height: 4.55,
   },
 ];
