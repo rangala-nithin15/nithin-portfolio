@@ -92,6 +92,30 @@ export interface CareerMilestone {
   height: number;
 }
 
+export type ProjectWorldId = "navigation" | "ocean" | "smarthome";
+
+export interface ProjectWorkflowStep {
+  label: string;
+  detail: string;
+}
+
+export interface ProjectWorldMeta {
+  id: ProjectWorldId;
+  shortTitle: string;
+  title: string;
+  worldName: string;
+  problem: string;
+  solution: string;
+  stack: string[];
+  documentedFeatures: string[];
+  award?: string;
+  workflow: ProjectWorkflowStep[];
+  limitationNote: string;
+  githubProfileUrl: string;
+  liveDemoUrl?: string;
+  accentColor: string;
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home", href: "#home" },
   { id: "about", label: "About", href: "#about" },
@@ -532,5 +556,136 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     isAspiration: true,
     positionX: 5.6,
     height: 4.55,
+  },
+];
+
+export const PROJECT_WORLDS: ProjectWorldMeta[] = [
+  {
+    id: "navigation",
+    shortTitle: "Blind Navigation",
+    title: "Blind Navigation System",
+    worldName: "Intelligent City · Navigation Simulation",
+    problem:
+      "Visually impaired pedestrians face safety challenges navigating urban pathways with unexpected stationary or moving obstacles.",
+    solution:
+      "Designed an AI-powered navigation aid combining computer vision (Python, OpenCV, MediaPipe) with IoT-based ultrasonic obstacle detection on an ESP32 microcontroller to deliver real-time voice and vibration alerts.",
+    stack: ["Python", "OpenCV", "MediaPipe", "ESP32", "Ultrasonic Sensor"],
+    documentedFeatures: [
+      "Combined computer vision pipeline with IoT-based obstacle detection.",
+      "Integrated ultrasonic sensors with an ESP32 microcontroller for real-time voice and vibration-based obstacle alerts.",
+      "Designed as an assistive wearable/portable navigation aid for visually impaired users.",
+    ],
+    award:
+      "2nd Prize at a national-level hackathon at Hindustan College, Coimbatore.",
+    workflow: [
+      {
+        label: "Environment Input",
+        detail: "Camera frame & ultrasonic sensor echo capture",
+      },
+      {
+        label: "Sensor & Vision Processing",
+        detail: "Python, OpenCV & MediaPipe + ESP32 distance reading",
+      },
+      {
+        label: "Obstacle Detection",
+        detail: "Identify nearby hazards along the walking path",
+      },
+      {
+        label: "Assistive Alert",
+        detail: "Real-time voice & vibration feedback to the user",
+      },
+    ],
+    limitationNote:
+      "Illustrative portfolio simulation: demonstrates the documented obstacle-detection and alert concept; no live camera inference or physical ultrasonic hardware is connected in the browser.",
+    githubProfileUrl: "https://github.com/rangala-nithin15",
+    accentColor: "#00D9FF",
+  },
+  {
+    id: "ocean",
+    shortTitle: "Ocean Hazard",
+    title: "Ocean Hazard Reporting & Social Media Analytics",
+    worldName: "Coastal World · Citizen Reporting Simulation",
+    problem:
+      "Coastal authorities need timely, location-tagged hazard reports from citizens to monitor ocean incidents and coordinate emergency responses.",
+    solution:
+      "Built a citizen-reporting web application enabling users to submit ocean hazard reports with text, images, and GPS location data, backed by a Node.js and MongoDB dashboard for authorities to validate and visualize reports in real time.",
+    stack: ["HTML", "CSS", "JavaScript", "Node.js", "MongoDB", "GPS"],
+    documentedFeatures: [
+      "Citizen-reporting web interface supporting text, images, and GPS location data.",
+      "Node.js and MongoDB-backed authority dashboard to validate reports and visualize hazard data in real time.",
+      "Real-time data visualization supporting hazard monitoring and emergency response coordination.",
+    ],
+    workflow: [
+      {
+        label: "Citizen Report",
+        detail: "Text, image & GPS location submitted via web app",
+      },
+      {
+        label: "Application Interface",
+        detail: "HTML, CSS & JavaScript client validation",
+      },
+      {
+        label: "Backend Processing",
+        detail: "Node.js API routes & report ingestion",
+      },
+      {
+        label: "Database",
+        detail: "MongoDB persistence for hazard records",
+      },
+      {
+        label: "Authority Dashboard",
+        detail: "Report validation & real-time map visualization",
+      },
+    ],
+    limitationNote:
+      "Demonstration simulation: all submitted reports and authority dashboard counts are local session state. Specific social media analytics algorithms/APIs are not detailed in the resume and are not fabricated here.",
+    githubProfileUrl: "https://github.com/rangala-nithin15",
+    accentColor: "#38BDF8",
+  },
+  {
+    id: "smarthome",
+    shortTitle: "IoT Hand Gesture",
+    title: "IoT Hand Gesture Control System",
+    worldName: "Smart Home · Gesture Automation Simulation",
+    problem:
+      "Conventional wall switches require physical contact, limiting touch-free and accessible control of everyday electrical appliances.",
+    solution:
+      "Developed a real-time hand-gesture recognition system using Python and MediaPipe, interfaced with an ESP32-controlled 4-channel relay for wireless automation across multiple electrical appliances.",
+    stack: ["ESP32", "MediaPipe", "Python", "Computer Vision"],
+    documentedFeatures: [
+      "Real-time hand-gesture recognition using MediaPipe for touch-free appliance control.",
+      "Interfaced Python computer vision pipeline with an ESP32-controlled 4-channel relay.",
+      "Wireless automation across multiple electrical appliances.",
+    ],
+    workflow: [
+      {
+        label: "Hand Gesture",
+        detail: "User performs hand gesture in view of camera",
+      },
+      {
+        label: "MediaPipe Processing",
+        detail: "Python CV pipeline extracts 21 hand landmarks",
+      },
+      {
+        label: "Command Generation",
+        detail: "Gesture mapped to target relay channel state",
+      },
+      {
+        label: "ESP32",
+        detail: "Microcontroller receives wireless command",
+      },
+      {
+        label: "4-Channel Relay",
+        detail: "Switches corresponding electrical circuit",
+      },
+      {
+        label: "Appliance",
+        detail: "Light, fan, or appliance changes ON/OFF state",
+      },
+    ],
+    limitationNote:
+      "Illustrative demo mappings: exact gesture-to-channel mappings and wireless transport protocol (beyond wireless ESP32 automation) are not specified in the resume. No webcam or physical relay hardware is required.",
+    githubProfileUrl: "https://github.com/rangala-nithin15",
+    accentColor: "#10B981",
   },
 ];

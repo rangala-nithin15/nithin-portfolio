@@ -9,6 +9,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { FuturePlaceholders } from "@/components/sections/FuturePlaceholders";
 
 export function PortfolioExperience() {
@@ -24,6 +25,7 @@ export function PortfolioExperience() {
         <AboutSection />
         <SkillsSection />
         <ExperienceSection />
+        <ProjectsSection />
         <FuturePlaceholders onOpenQuickView={() => setQuickViewOpen(true)} />
       </main>
 
@@ -32,7 +34,7 @@ export function PortfolioExperience() {
           <p className="font-mono tracking-wider">
             {PORTFOLIO_DATA.brand} — {PORTFOLIO_DATA.name}
           </p>
-          <p>Phase 3 · Cinematic Career Staircase</p>
+          <p>Phase 4 · Interactive 3D Project Worlds</p>
         </div>
       </footer>
 
