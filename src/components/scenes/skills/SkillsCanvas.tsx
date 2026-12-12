@@ -3,6 +3,7 @@
 import { Component, type ReactNode, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
+import * as THREE from "three";
 import type { HardwareComponentId } from "@/data/portfolio";
 import { isWebGLAvailable } from "@/lib/webgl";
 import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
@@ -54,8 +55,14 @@ export function SkillsCanvas({
         frameloop={inViewport ? "always" : "never"}
         shadows={shadowsEnabled}
         dpr={dpr}
-        camera={{ position: [3.8, 3.3, 4.4], fov: 40, near: 0.1, far: 35 }}
-        gl={{ antialias: true, powerPreference: "high-performance", alpha: false }}
+        camera={{ position: [4.6, 4.0, 5.8], fov: 40, near: 0.1, far: 40 }}
+        gl={{
+          antialias: true,
+          powerPreference: "high-performance",
+          alpha: false,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.2,
+        }}
         className="h-full w-full"
       >
         <PerformanceMonitor

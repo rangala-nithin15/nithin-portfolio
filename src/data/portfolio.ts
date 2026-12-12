@@ -345,9 +345,9 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
     description:
       "Core multi-paradigm programming languages used across web applications, algorithmic problem solving, and embedded firmware.",
     skills: ["Python", "JavaScript", "C", "Java", "C++"],
-    assembledPos: [0, 0.28, 0],
-    explodedPos: [0, 1.55, 0],
-    focusCamera: [2.4, 2.6, 2.9],
+    assembledPos: [0, 0.22, 0],
+    explodedPos: [0, 0.95, 0],
+    focusCamera: [2.3, 2.1, 2.7],
   },
   {
     id: "motherboard",
@@ -357,8 +357,8 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
       "Frontend and backend web technologies forming the structural backbone of modern web applications.",
     skills: ["HTML5", "CSS3", "React.js", "Node.js"],
     assembledPos: [0, 0, 0],
-    explodedPos: [0, -0.65, 0],
-    focusCamera: [3.6, 2.8, 3.8],
+    explodedPos: [0, -0.7, 0],
+    focusCamera: [3.8, 2.9, 4.1],
   },
   {
     id: "gpu",
@@ -367,9 +367,9 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
     description:
       "Real-time visual processing pipelines for gesture recognition, obstacle detection, and applied computer vision.",
     skills: ["OpenCV", "MediaPipe"],
-    assembledPos: [-0.95, 0.45, 0.65],
-    explodedPos: [-2.25, 0.75, 1.25],
-    focusCamera: [-0.4, 2.1, 3.8],
+    assembledPos: [-0.85, 0.38, 0.65],
+    explodedPos: [-2.55, 0.55, 1.05],
+    focusCamera: [-0.5, 2.1, 3.8],
   },
   {
     id: "ssd",
@@ -378,9 +378,9 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
     description:
       "Relational and document data modeling for analytics dashboards, reporting pipelines, and persistent web services.",
     skills: ["MongoDB", "MySQL", "SQL"],
-    assembledPos: [0.95, 0.18, 0.75],
-    explodedPos: [2.05, 0.15, 1.35],
-    focusCamera: [3.6, 1.8, 3.4],
+    assembledPos: [0.85, 0.14, 0.72],
+    explodedPos: [1.55, 0.15, 1.45],
+    focusCamera: [3.4, 1.6, 3.3],
   },
   {
     id: "ram",
@@ -395,9 +395,9 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
       "DBMS",
       "Software Development",
     ],
-    assembledPos: [0.95, 0.35, -0.35],
-    explodedPos: [2.15, 0.95, -0.65],
-    focusCamera: [3.8, 2.2, 2.2],
+    assembledPos: [0.95, 0.32, -0.35],
+    explodedPos: [2.45, 0.85, -0.55],
+    focusCamera: [4.0, 2.2, 2.2],
   },
   {
     id: "microcontroller",
@@ -406,9 +406,9 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
     description:
       "Hardware-software integration connecting microcontrollers and physical sensors with real-time software logic.",
     skills: ["ESP32", "Arduino", "Embedded Systems", "Sensor Integration"],
-    assembledPos: [-1.1, 0.2, -0.65],
-    explodedPos: [-2.2, 0.25, -1.2],
-    focusCamera: [-0.8, 2.0, 2.5],
+    assembledPos: [-1.05, 0.18, -0.65],
+    explodedPos: [-2.4, 0.35, -1.15],
+    focusCamera: [-0.8, 2.0, 2.4],
   },
   {
     id: "network",
@@ -417,9 +417,9 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
     description:
       "Version control workflows and API testing tools for collaborative engineering and backend service validation.",
     skills: ["Git", "GitHub", "Postman"],
-    assembledPos: [-0.25, 0.22, -1.15],
-    explodedPos: [-0.35, 0.6, -2.1],
-    focusCamera: [2.1, 2.2, 1.9],
+    assembledPos: [-0.25, 0.18, -1.12],
+    explodedPos: [-0.25, 0.75, -1.9],
+    focusCamera: [2.1, 2.2, 1.8],
   },
   {
     id: "cooling",
@@ -428,9 +428,9 @@ export const SKILL_HARDWARE_NODES: SkillHardwareNode[] = [
     description:
       "Primary IDEs and tooling environments used for full-stack development and microcontroller firmware flashing.",
     skills: ["VS Code", "Arduino IDE"],
-    assembledPos: [0, 0.72, 0],
+    assembledPos: [0, 0.62, 0],
     explodedPos: [0, 2.0, 0],
-    focusCamera: [2.6, 3.0, 3.2],
+    focusCamera: [2.5, 3.0, 3.0],
   },
 ];
 

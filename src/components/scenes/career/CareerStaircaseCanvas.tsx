@@ -3,6 +3,7 @@
 import { Component, type ReactNode, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
+import * as THREE from "three";
 import type { CareerMilestoneId } from "@/data/portfolio";
 import { isWebGLAvailable } from "@/lib/webgl";
 import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
@@ -53,7 +54,13 @@ export function CareerStaircaseCanvas({
         shadows={shadowsEnabled}
         dpr={dpr}
         camera={{ position: [3.2, 5.0, 12.2], fov: 38, near: 0.1, far: 60 }}
-        gl={{ antialias: true, powerPreference: "high-performance", alpha: false }}
+        gl={{
+          antialias: true,
+          powerPreference: "high-performance",
+          alpha: false,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.15,
+        }}
         className="h-full w-full"
       >
         <PerformanceMonitor

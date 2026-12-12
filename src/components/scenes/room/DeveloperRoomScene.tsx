@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { ABOUT_HOTSPOTS, type RoomHotspotId } from "@/data/portfolio";
+import { StudioEnvironment } from "@/components/scenes/StudioEnvironment";
 import { DeveloperRoom } from "./DeveloperRoom";
 
 interface DeveloperRoomSceneProps {
@@ -72,6 +73,7 @@ export function DeveloperRoomScene({
   return (
     <>
       <color attach="background" args={["#050608"]} />
+      <StudioEnvironment intensity={0.65} />
       <ambientLight intensity={0.45} color="#8B95A5" />
       <directionalLight
         position={[5, 8, 5]}

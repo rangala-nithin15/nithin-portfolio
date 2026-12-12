@@ -7,6 +7,7 @@ import {
   SKILL_HARDWARE_NODES,
   type HardwareComponentId,
 } from "@/data/portfolio";
+import { StudioEnvironment } from "@/components/scenes/StudioEnvironment";
 import { ExplodedComputer } from "./ExplodedComputer";
 
 interface SkillsSceneProps {
@@ -19,8 +20,8 @@ interface SkillsSceneProps {
   onSelect: (id: HardwareComponentId) => void;
 }
 
-const DEFAULT_CAM = new THREE.Vector3(4.1, 3.5, 4.8);
-const DEFAULT_LOOK = new THREE.Vector3(0, 0.7, 0);
+const DEFAULT_CAM = new THREE.Vector3(4.6, 4.0, 5.8);
+const DEFAULT_LOOK = new THREE.Vector3(0, 0.6, 0);
 
 export function SkillsScene({
   explodeProgress,
@@ -44,7 +45,7 @@ export function SkillsScene({
 
     const basePos = activeNode
       ? new THREE.Vector3(...activeNode.focusCamera)
-      : DEFAULT_CAM.clone().multiplyScalar(isMobile ? 1.2 : 1);
+      : DEFAULT_CAM.clone().multiplyScalar(isMobile ? 1.25 : 1);
 
     const targetLook = activeNode
       ? new THREE.Vector3(
@@ -92,24 +93,32 @@ export function SkillsScene({
   return (
     <>
       <color attach="background" args={["#050608"]} />
-      <ambientLight intensity={0.38} color="#8B95A5" />
+      <StudioEnvironment intensity={0.95} />
+
+      {/* Balanced 3-Point Product Studio Lighting */}
+      <ambientLight intensity={0.28} color="#B8C4D4" />
       <directionalLight
-        position={[5, 7, 5]}
-        intensity={2.1}
-        color="#F5F5F5"
+        position={[6, 8, 6]}
+        intensity={2.4}
+        color="#FFFDF8"
         castShadow={shadowsEnabled}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
       />
       <directionalLight
-        position={[-5, 3, -3]}
-        intensity={0.9}
-        color="#C0C7D1"
+        position={[-6, 4, 3]}
+        intensity={1.25}
+        color="#D6E2F0"
+      />
+      <directionalLight
+        position={[0, 3, -7]}
+        intensity={1.1}
+        color="#00D9FF"
       />
       <pointLight
-        position={[0, 1.5, 0]}
-        intensity={2.2}
-        distance={7}
+        position={[0, 2.2, 0]}
+        intensity={1.5}
+        distance={8}
         decay={2}
         color="#00D9FF"
       />

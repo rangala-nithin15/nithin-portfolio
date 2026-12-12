@@ -3,6 +3,7 @@
 import { Component, type ReactNode, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
+import * as THREE from "three";
 import { isWebGLAvailable } from "@/lib/webgl";
 import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -65,6 +66,8 @@ export function HeroCanvas({
           antialias: true,
           powerPreference: "high-performance",
           alpha: false,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.15,
         }}
         className="h-full w-full"
       >

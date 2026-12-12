@@ -7,6 +7,7 @@ import {
   ProcessorAssembly,
   type IntroStageCallbacks,
 } from "./ProcessorAssembly";
+import { StudioEnvironment } from "./StudioEnvironment";
 
 interface IntelligentCoreSceneProps {
   introSkipped: boolean;
@@ -71,6 +72,7 @@ export function IntelligentCoreScene({
     <>
       <color attach="background" args={["#050608"]} />
       <fog attach="fog" args={["#050608", 7, 17]} />
+      <StudioEnvironment intensity={0.75} />
 
       {/* Cinematic Three-Point + Core Accent Lighting */}
       <ambientLight intensity={0.28} color="#8B95A5" />

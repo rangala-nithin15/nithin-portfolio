@@ -1,6 +1,7 @@
 "use client";
 
 import { MeshReflectorMaterial } from "@react-three/drei";
+import { StudioEnvironment } from "@/components/scenes/StudioEnvironment";
 
 interface ReflectiveEnvironmentProps {
   floorOpacity: number;
@@ -17,6 +18,7 @@ export function ReflectiveEnvironment({
     <>
       <color attach="background" args={["#050608"]} />
       <fog attach="fog" args={["#050608", 14, 34]} />
+      <StudioEnvironment intensity={0.75} />
 
       {/* Architectural Studio Lighting */}
       <ambientLight intensity={0.32} color="#8B95A5" />

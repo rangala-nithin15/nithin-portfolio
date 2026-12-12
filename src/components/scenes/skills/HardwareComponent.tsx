@@ -35,7 +35,6 @@ export function HardwareComponent({
   const [hovered, setHovered] = useState(false);
 
   const isSelected = selectedId === id;
-  const isDimmed = selectedId !== null && !isSelected;
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;
@@ -74,7 +73,7 @@ export function HardwareComponent({
       lerpFactor
     );
 
-    const targetScale = isSelected ? 1.07 : hovered ? 1.03 : isDimmed ? 0.94 : 1;
+    const targetScale = isSelected ? 1.06 : hovered ? 1.025 : 1;
     groupRef.current.scale.setScalar(
       THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, lerpFactor)
     );
@@ -115,17 +114,15 @@ export function HardwareComponent({
       {/* Readable Label */}
       {showLabels && (explodeProgress > 0.45 || isSelected || hovered) ? (
         <Html
-          position={[0, 0.45, 0]}
+          position={[0, 0.48, 0]}
           center
           style={{ pointerEvents: "none" }}
         >
           <div
-            className={`whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition-opacity ${
+            className={`whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider shadow-md transition-colors ${
               isSelected
                 ? "border-[#00D9FF] bg-[#050608]/95 text-[#00D9FF]"
-                : isDimmed
-                ? "border-[#C0C7D1]/15 bg-[#050608]/75 text-[#8B95A5]/65"
-                : "border-[#C0C7D1]/30 bg-[#050608]/90 text-[#F5F5F5]"
+                : "border-[#C0C7D1]/35 bg-[#050608]/90 text-[#F5F5F5]"
             }`}
           >
             {label}

@@ -14,9 +14,9 @@ export function SkillDetailsPanel({
     SKILL_HARDWARE_NODES[0];
 
   return (
-    <div className="space-y-5">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
       {/* Focused Hardware Inspector */}
-      <div className="rounded-sm border border-[#00D9FF]/30 bg-[#0D1015] p-5">
+      <div className="min-w-0 rounded-sm border border-[#00D9FF]/30 bg-[#0D1015] p-5 lg:col-span-5">
         <div className="flex items-center justify-between gap-2">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00D9FF]">
             {activeNode.hardwareName}
@@ -46,7 +46,7 @@ export function SkillDetailsPanel({
       </div>
 
       {/* Complete Verified Skill Matrix (Accessible without 3D interaction) */}
-      <div className="rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015] p-5">
+      <div className="min-w-0 rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015] p-5 lg:col-span-7">
         <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B95A5]">
           Complete Verified Stack
         </p>

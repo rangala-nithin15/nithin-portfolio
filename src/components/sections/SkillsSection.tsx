@@ -95,14 +95,11 @@ export function SkillsSection() {
       title="Technical Skills"
       phaseBadge="Phase 2 · Hardware Matrix"
     >
-      <div
-        ref={sectionRef}
-        className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start"
-      >
-        {/* Left: 3D Exploded Computer Architecture */}
-        <div className="min-w-0 w-full lg:col-span-7">
+      <div ref={sectionRef} className="space-y-6">
+        {/* Wide Cinematic 3D Exploded Computer Architecture */}
+        <div className="min-w-0 w-full">
           <div
-            className="relative h-[380px] w-full overflow-hidden rounded-sm border border-[#C0C7D1]/15 bg-[#050608] sm:h-[480px]"
+            className="relative h-[420px] w-full overflow-hidden rounded-sm border border-[#C0C7D1]/15 bg-[#050608] sm:h-[520px] lg:h-[580px]"
             style={{ touchAction: "pan-y" }}
           >
             <SkillsCanvas
@@ -209,8 +206,8 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* Right: Skill Details Panel */}
-        <div className="min-w-0 w-full lg:col-span-5">
+        {/* Complementary Skill Details Panel Underneath */}
+        <div className="min-w-0 w-full">
           <SkillDetailsPanel
             selectedId={selectedId}
             onSelect={(id) => {
