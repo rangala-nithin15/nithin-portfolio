@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #050608;
+  --bg-secondary: #0d1015;
+  --metallic-silver: #c0c7d1;
+  --text-primary: #f5f5f5;
+  --accent-cyan: #00d9ff;
+  --text-muted: #8b95a5;
+  --border-subtle: rgba(192, 199, 209, 0.14);
+  --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-metallic: var(--metallic-silver);
+  --color-text-primary: var(--text-primary);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-text-muted: var(--text-muted);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(0, 217, 255, 0.22);
+  color: #f5f5f5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Subtle architectural grid background utility */
+.engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(192, 199, 209, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(192, 199, 209, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
