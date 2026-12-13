@@ -10,6 +10,7 @@ import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { WebGLFallback } from "@/components/scenes/WebGLFallback";
 import { SkillsScene } from "./SkillsScene";
+import type { RgbPreset } from "./ExplodedComputer";
 
 class SkillsErrorBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
@@ -29,6 +30,7 @@ interface SkillsCanvasProps {
   explodeProgress: number;
   selectedId: HardwareComponentId | null;
   showLabels: boolean;
+  rgbPreset: RgbPreset;
   onSelect: (id: HardwareComponentId) => void;
 }
 
@@ -37,6 +39,7 @@ export function SkillsCanvas({
   explodeProgress,
   selectedId,
   showLabels,
+  rgbPreset,
   onSelect,
 }: SkillsCanvasProps) {
   const [webglSupported] = useState<boolean>(() => isWebGLAvailable());
@@ -73,6 +76,7 @@ export function SkillsCanvas({
           explodeProgress={explodeProgress}
           selectedId={selectedId}
           showLabels={showLabels}
+          rgbPreset={rgbPreset}
           reducedMotion={reducedMotion}
           isMobile={isMobile}
           shadowsEnabled={shadowsEnabled}

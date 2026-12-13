@@ -37,8 +37,8 @@ export function StaircaseConnector({
     return Array.from({ length: STEP_COUNT }, (_, i) => ({
       x: startX + stepRun * (i + 0.5),
       y: fromHeight + stepRise * (i + 0.5),
-      run: stepRun * 1.06,
-      rise: Math.max(0.08, stepRise * 1.1),
+      run: stepRun * 0.92,
+      rise: Math.max(0.08, stepRise * 0.95),
     }));
   }, [fromX, fromHeight, toX, toHeight]);
 
@@ -100,9 +100,9 @@ export function StaircaseConnector({
       >
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial
-          color="#DCE8F5"
-          metalness={0.22}
-          roughness={0.34}
+          color="#B8D5E8"
+          metalness={0.28}
+          roughness={0.3}
         />
       </instancedMesh>
 
@@ -111,7 +111,7 @@ export function StaircaseConnector({
         args={[undefined, undefined, STEP_COUNT]}
       >
         <boxGeometry args={[1, 1, 1]} />
-        <meshBasicMaterial color="#00D9FF" transparent opacity={0.45} />
+        <meshBasicMaterial color="#00D9FF" transparent opacity={0.75} />
       </instancedMesh>
     </group>
   );

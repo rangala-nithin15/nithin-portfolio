@@ -246,12 +246,12 @@ export function ProcessorAssembly({
 
     // 4: Core illumination
     const coreProgress = rangeProgress(elapsed, 1.35, 1.85);
-    const corePulse = reducedMotion ? 1 : 0.88 + Math.sin(t * 2.2) * 0.14;
+    const corePulse = reducedMotion ? 1 : 0.92 + Math.sin(t * 2.2) * 0.14;
     if (coreMaterialRef.current) {
-      coreMaterialRef.current.emissiveIntensity = coreProgress * 2.1 * corePulse;
+      coreMaterialRef.current.emissiveIntensity = coreProgress * 2.6 * corePulse;
     }
     if (coreInnerMaterialRef.current) {
-      coreInnerMaterialRef.current.emissiveIntensity = coreProgress * 3.2 * corePulse;
+      coreInnerMaterialRef.current.emissiveIntensity = coreProgress * 3.8 * corePulse;
     }
 
     // 5: Circuit pathway illumination wave
@@ -491,28 +491,44 @@ export function ProcessorAssembly({
 
       {/* 4. Central Illuminated Processing Core */}
       <group ref={coreRef} position={[0, 0.48, 0]}>
-        {/* Outer Silicon Die */}
+        {/* Brushed Silver Die Retention Bezel */}
+        <mesh position={[0, -0.02, 0]}>
+          <boxGeometry args={[1.32, 0.08, 1.32]} />
+          <meshStandardMaterial
+            color="#C0C7D1"
+            metalness={0.92}
+            roughness={0.2}
+          />
+        </mesh>
+
+        {/* Bright Electric Blue Silicon Die */}
         <mesh castShadow={shadowsEnabled}>
           <boxGeometry args={[1.18, 0.14, 1.18]} />
           <meshStandardMaterial
             ref={coreMaterialRef}
-            color="#0B222D"
+            color="#00A8FF"
             emissive="#00D9FF"
             emissiveIntensity={0}
-            metalness={0.85}
-            roughness={0.18}
+            metalness={0.42}
+            roughness={0.22}
           />
         </mesh>
 
+        {/* Subtle Cyan Halo Ring */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
+          <ringGeometry args={[0.56, 0.64, 32]} />
+          <meshBasicMaterial color="#00D9FF" transparent opacity={0.55} />
+        </mesh>
+
         {/* Inner Precision Crystal Die */}
-        <mesh position={[0, 0.08, 0]}>
+        <mesh position={[0, 0.09, 0]}>
           <octahedronGeometry args={[0.42, 0]} />
           <meshStandardMaterial
             ref={coreInnerMaterialRef}
-            color="#00D9FF"
+            color="#B9F5FF"
             emissive="#00D9FF"
             emissiveIntensity={0}
-            metalness={0.3}
+            metalness={0.25}
             roughness={0.1}
           />
         </mesh>

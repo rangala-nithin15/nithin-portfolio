@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RotateCcw } from "lucide-react";
+import { Lightbulb, RotateCcw } from "lucide-react";
 import {
   ABOUT_HOTSPOTS,
   PORTFOLIO_DATA,
@@ -43,6 +43,7 @@ export function AboutSection() {
   const [selectedHotspot, setSelectedHotspot] = useState<RoomHotspotId | null>(
     null
   );
+  const [roomLightOn, setRoomLightOn] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -109,25 +110,43 @@ export function AboutSection() {
               inViewport={inViewport}
               revealProgress={effectiveReveal}
               selectedHotspot={selectedHotspot}
+              roomLightOn={roomLightOn}
               onSelectHotspot={(id) => setSelectedHotspot(id)}
+              onToggleRoomLight={() => setRoomLightOn((prev) => !prev)}
             />
 
-            {/* Top-left subtle telemetry + Reset Camera */}
-            <div className="pointer-events-none absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
+            {/* Top-left subtle telemetry + Room Light + Reset Camera */}
+            <div className="pointer-events-none absolute top-3 right-3 left-3 flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-sm border border-[#C0C7D1]/15 bg-[#050608]/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8B95A5]">
-                Isometric Studio · Click objects or tabs
+                Isometric Studio · Click bulb or objects
               </span>
 
-              {selectedHotspot ? (
+              <div className="pointer-events-auto flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSelectedHotspot(null)}
-                  className="pointer-events-auto inline-flex items-center gap-1.5 rounded-sm border border-[#00D9FF]/45 bg-[#0D1015]/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#00D9FF] transition-colors hover:bg-[#00D9FF]/15 cursor-pointer"
+                  onClick={() => setRoomLightOn((prev) => !prev)}
+                  aria-pressed={roomLightOn}
+                  className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                    roomLightOn
+                      ? "border-[#FFF1BC]/70 bg-[#FFF1BC]/15 text-[#FFF1BC]"
+                      : "border-[#C0C7D1]/25 bg-[#0D1015]/90 text-[#C0C7D1] hover:border-[#FFF1BC]/50 hover:text-[#FFF1BC]"
+                  }`}
                 >
-                  <RotateCcw className="h-3 w-3" />
-                  Reset Camera
+                  <Lightbulb className="h-3 w-3" />
+                  {roomLightOn ? "Turn Room Light Off" : "Turn Room Light On"}
                 </button>
-              ) : null}
+
+                {selectedHotspot ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedHotspot(null)}
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-[#00D9FF]/45 bg-[#0D1015]/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#00D9FF] transition-colors hover:bg-[#00D9FF]/15 cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    Reset Camera
+                  </button>
+                ) : null}
+              </div>
             </div>
           </div>
 

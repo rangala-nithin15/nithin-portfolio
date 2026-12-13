@@ -1,91 +1,90 @@
-# NITHIN.DEV — Interactive Engineering Universe
+# NITHIN.DEV — An Interactive Engineering Universe
 
-An interactive 3D engineering portfolio for **Rangala Nithin** built with Next.js App Router, TypeScript, Tailwind CSS, Three.js, React Three Fiber, Drei, GSAP, and Motion.
+An interactive 3D portfolio built to showcase my skills, internship experience, engineering projects, achievements, and certifications.
 
----
+Instead of presenting everything through a traditional static layout, this portfolio invites visitors to explore different stages of my engineering journey through interactive 3D environments alongside accessible HTML views.
 
-## Technology Stack
+## Features
 
-- **Framework**: Next.js 16 (App Router, Turbopack)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS v4
-- **3D & Graphics**: Three.js, `@react-three/fiber`, `@react-three/drei`
-- **Animation**: GSAP + ScrollTrigger, Motion
-- **Icons**: Lucide React
+- **Home — Intelligent Core:** A rotating 3D processor assembly with an illuminated cyan core, metallic pins, circuit pathways, and an introductory assembly sequence.
+- **About Me — Developer Room:** An interactive miniature developer workspace featuring a toggleable hanging ceiling light, an indoor floor plant, a wall chalkboard, and clickable objects covering my background and interests.
+- **Technical Skills — RGB Computer Architecture:** An interactive exploded/assembled gaming computer setup with animated RGB lighting presets (Rainbow, Ice Blue, Cyber Purple, Fire, and RGB Off), where each hardware component maps to a verified skill category.
+- **Experience — Career Staircase:** An ascending 3D architectural staircase representing my academic foundation, internships, and future career direction with milestone-by-milestone camera focus.
+- **Projects — Interactive Simulations:** Three browser-based miniature 3D simulations demonstrating the concepts behind my projects:
+  - **Blind Navigation System:** An urban environment illustrating obstacle detection and assistive navigation alerts using computer vision and sensors.
+  - **Ocean Hazard Reporting & Social Media Analytics:** A coastal environment illustrating citizen hazard reporting and authority monitoring workflows.
+  - **IoT Hand Gesture Control:** A smart home cutaway illustrating gesture-based control of appliances through an ESP32 and a four-channel relay module.
+- **Achievements — Trophy Museum:** A virtual exhibition hall with illuminated display cabinets and details for each verified award.
+- **Certifications — Wall of Credentials:** An interactive gallery of framed credentials with a keyboard-accessible credential viewer.
+- **Contact — Communication Station:** A 3D satellite communication station providing direct links to my GitHub, LinkedIn, Recruiter Quick-View, and resume availability notice.
+- **Customization & Accessibility:** Top-bar appearance controls for font style (Professional, Modern, Classic), text size (100%, 115%, 130%), graphics quality, reduced-motion support, and **Recruiter Mode** (an HTML-first view that does not require WebGL).
 
----
+## Technologies Used
 
-## Portfolio Sections
+| Technology | Purpose |
+| --- | --- |
+| Next.js (App Router) | Web application framework |
+| React | User interface components |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling and responsive layouts |
+| Three.js | 3D graphics |
+| React Three Fiber | React renderer for Three.js |
+| React Three Drei | 3D scene helpers and controls |
+| GSAP | Scroll-based and scene reveal animations |
+| Motion | UI transitions |
+| Lucide React | Interface icons |
 
-1. **Home — Intelligent Core**: Procedural 3D processor assembly with skippable intro sequence, cursor parallax, and scroll-based camera interpolation.
-2. **About Me — Developer Workspace**: Isometric miniature developer room with interactive hotspots (`Developer`, `Bookshelf`, `Monitors`, `Workbench`, `Laptop`) and HTML controls.
-3. **Technical Skills — Engineering Architecture**: Exploded 3D computer hardware assembly (Motherboard, CPU, GPU, NVMe SSD, RAM, ESP32 Microcontroller, Network Module, Cooling) with Assemble/Explode controls and verified skill mapping.
-4. **Experience — The Ascending Journey**: Ascending charcoal-concrete towers, instanced staircases, floating extruded emblems, and milestone inspection controls.
-5. **Projects — Ideas Into Reality**: Three interactive miniature 3D worlds (one active at a time):
-   - *Blind Navigation System* (Intelligent City obstacle simulation)
-   - *Ocean Hazard Reporting & Social Media Analytics* (Coastal World reporting simulation)
-   - *IoT Hand Gesture Control System* (Smart Home 4-channel relay simulation)
-6. **Achievements — The Trophy Museum**: Illuminated glass display cabinets with procedural trophy representations and award inspector.
-7. **Certifications — The Wall of Credentials**: Framed credential gallery with accessible `CredentialViewer` modal.
-8. **Contact — Establish a Connection**: Futuristic satellite communication station with verified GitHub, LinkedIn, Recruiter Quick-View, and Resume Notice channels.
+## Running the Project Locally
 
----
+Make sure Node.js and npm are installed on your machine.
 
-## Accessibility, Appearance & Performance Controls
+1. Clone the repository:
 
-- **Appearance Menu (`Aa` in top navigation)**:
-  - **Font Style**: `Professional` (clean sans-serif default), `Modern` (geometric sans), `Classic` (Georgia serif)
-  - **Text Size**: `100%`, `115%`, `130%` (scales HTML typography without scaling WebGL canvases)
-  - **Viewing Mode**: `Immersive 3D` or `Recruiter Mode` (HTML-first view with zero 3D canvases mounted)
-  - **Motion**: `System` (`prefers-reduced-motion`), `Full`, or `Reduced`
-  - **3D Graphics Quality**: `Auto`, `High`, `Balanced`, or `Low`
-  - Preferences persist in `localStorage` and can be reset to defaults at any time.
-- **WebGL & GPU Management**:
-  - Client-only `next/dynamic` (`ssr: false`) scene loading
-  - Near-viewport lazy mounting and `frameloop="never"` offscreen pausing
-  - `PerformanceMonitor` adaptive DPR, instanced geometry, and procedural `StudioEnvironment` (`frames={1}`)
-  - Graceful `WebGLFallback` schematic when WebGL is unavailable
+   ```bash
+   git clone https://github.com/rangala-nithin15/nithin-portfolio.git
+   ```
 
----
+2. Open the project directory:
 
-## Local Development & Production Commands
+   ```bash
+   cd nithin-portfolio
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open `http://localhost:3000` in your browser.
+
+## Production Build
+
+To check code quality, build for production, and start the production server:
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Lint codebase
 npx eslint .
-
-# Build for production
 npm run build
-
-# Start production server
 npm run start
 ```
 
----
+## Notes
 
-## Asset Sources & Licenses
+- All 3D scenes, hardware components, rooms, and textures are generated procedurally in code.
+- The interactive project demos and trophy models are browser-based visual simulations rather than live hardware connections or physical replicas.
+- Private contact details and the raw resume PDF are intentionally omitted from the public repository; verified details are available directly inside **Recruiter Quick-View** and **Recruiter Mode**.
 
-All 3D models, hardware components, trophies, architectural scenes, and canvas textures are **100% procedurally generated** in-code using Three.js and HTML5 Canvas. No paid third-party assets, external 3D model downloads, or runtime Google Font network requests are used.
+## Author
 
----
+**Rangala Nithin**  
+Computer Science and Engineering Student  
+St. Joseph's Institute of Technology, Chennai
 
-## Vercel Deployment Instructions
-
-1. Push the approved branch to GitHub (ensuring `references/` remains excluded via `.gitignore`).
-2. Import the repository in [Vercel](https://vercel.com/new) using the default Next.js framework preset (`npm run build`).
-3. *(Optional)* Set `NEXT_PUBLIC_SITE_URL` in Vercel Environment Variables if you want `metadataBase` / canonical metadata bound to a custom domain.
-4. No paid backend, database, or secret API keys are required.
-
----
-
-## Known Limitations
-
-- Private contact details (phone number, personal email) and the raw resume PDF are intentionally withheld from public hosting; **View Resume** presents an availability notice and links to **Recruiter Quick-View**.
-- Original certificate images and external credential verification URLs are not currently hosted.
-- Project simulations and 3D trophies are illustrative visual representations rather than live hardware connections or exact physical replicas.
+- [GitHub](https://github.com/rangala-nithin15)
+- [LinkedIn](https://linkedin.com/in/rangala-nithin)

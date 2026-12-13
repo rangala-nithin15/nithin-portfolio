@@ -4,13 +4,14 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Layers, Maximize2, Minimize2, RotateCcw } from "lucide-react";
+import { Layers, Maximize2, Minimize2, RotateCcw, Sparkles } from "lucide-react";
 import {
   SKILL_HARDWARE_NODES,
   type HardwareComponentId,
 } from "@/data/portfolio";
 import { useInViewport } from "@/hooks/useInViewport";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import type { RgbPreset } from "@/components/scenes/skills/ExplodedComputer";
 import { Button } from "@/components/ui/Button";
 import { LoadingIndicator } from "@/components/ui/LoadingIndicator";
 import { SectionShell } from "@/components/ui/SectionShell";
@@ -43,6 +44,29 @@ export function SkillsSection() {
     "auto"
   );
   const [selectedId, setSelectedId] = useState<HardwareComponentId | null>(null);
+  const [rgbPreset, setRgbPreset] = useState<RgbPreset>(() => {
+    if (typeof window === "undefined") return "rainbow";
+    const saved = window.localStorage.getItem("nithin-dev-rgb-preset");
+    if (
+      saved === "rainbow" ||
+      saved === "ice-blue" ||
+      saved === "cyber-purple" ||
+      saved === "fire" ||
+      saved === "off"
+    ) {
+      return saved;
+    }
+    return "rainbow";
+  });
+
+  const handleRgbChange = (preset: RgbPreset) => {
+    setRgbPreset(preset);
+    try {
+      window.localStorage.setItem("nithin-dev-rgb-preset", preset);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -106,6 +130,7 @@ export function SkillsSection() {
               explodeProgress={explodeProgress}
               selectedId={selectedId}
               showLabels={showLabels}
+              rgbPreset={rgbPreset}
               onSelect={(id) => {
                 setManualMode("exploded");
                 setSelectedId(id);
@@ -161,6 +186,43 @@ export function SkillsSection() {
                   </button>
                 ) : null}
               </div>
+            </div>
+          </div>
+
+          {/* Compact RGB Lighting Controls */}
+          <div
+            role="group"
+            aria-label="RGB lighting presets"
+            className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015] px-3.5 py-2.5"
+          >
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#8B95A5]">
+              <Sparkles className="h-3.5 w-3.5 text-[#00D9FF]" />
+              RGB Lighting
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { id: "rainbow", label: "Rainbow" },
+                  { id: "ice-blue", label: "Ice Blue" },
+                  { id: "cyber-purple", label: "Cyber Purple" },
+                  { id: "fire", label: "Fire" },
+                  { id: "off", label: "RGB Off" },
+                ] as { id: RgbPreset; label: string }[]
+              ).map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => handleRgbChange(preset.id)}
+                  aria-pressed={rgbPreset === preset.id}
+                  className={`rounded-sm border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                    rgbPreset === preset.id
+                      ? "border-[#00D9FF] bg-[#00D9FF]/15 text-[#00D9FF]"
+                      : "border-[#C0C7D1]/15 bg-[#050608] text-[#C0C7D1] hover:border-[#C0C7D1]/35"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
             </div>
           </div>
 

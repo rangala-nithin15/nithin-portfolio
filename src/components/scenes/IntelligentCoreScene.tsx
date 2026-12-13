@@ -96,9 +96,9 @@ export function IntelligentCoreScene({
         color="#C0C7D1"
       />
       <pointLight
-        position={[0, 1.35, 0]}
-        intensity={3.2}
-        distance={6}
+        position={[0, 1.05, 0]}
+        intensity={4.8}
+        distance={5.5}
         decay={2}
         color="#00D9FF"
       />

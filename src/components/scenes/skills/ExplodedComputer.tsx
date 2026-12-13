@@ -14,10 +14,13 @@ import {
   createSilkscreenTexture,
 } from "./HardwareParts";
 
+export type RgbPreset = "rainbow" | "ice-blue" | "cyber-purple" | "fire" | "off";
+
 interface ExplodedComputerProps {
   explodeProgress: number;
   selectedId: HardwareComponentId | null;
   showLabels: boolean;
+  rgbPreset: RgbPreset;
   reducedMotion: boolean;
   shadowsEnabled: boolean;
   onSelect: (id: HardwareComponentId) => void;
@@ -27,6 +30,7 @@ export function ExplodedComputer({
   explodeProgress,
   selectedId,
   showLabels,
+  rgbPreset,
   reducedMotion,
   shadowsEnabled,
   onSelect,
@@ -35,8 +39,10 @@ export function ExplodedComputer({
   const gpuFan1Ref = useRef<THREE.Group>(null);
   const gpuFan2Ref = useRef<THREE.Group>(null);
   const traceMatsRef = useRef<THREE.MeshStandardMaterial[]>([]);
+  const rgbMatsRef = useRef<THREE.MeshStandardMaterial[]>([]);
   const mbCapsRef = useRef<THREE.InstancedMesh>(null);
   const coolingFinsRef = useRef<THREE.InstancedMesh>(null);
+  const tempColor = useMemo(() => new THREE.Color(), []);
 
   const nodesMap = useMemo(
     () => new Map(SKILL_HARDWARE_NODES.map((n) => [n.id, n])),
@@ -160,7 +166,37 @@ export function ExplodedComputer({
       const wave = reducedMotion
         ? 0.9
         : 0.65 + 0.35 * Math.sin(t * 2.4 + idx * 0.7);
-      mat.emissiveIntensity = (0.45 + explodeProgress * 0.95) * wave;
+      mat.emissiveIntensity =
+        rgbPreset === "off" ? 0 : (0.45 + explodeProgress * 0.95) * wave;
+    });
+
+    // Zero-React-state animated RGB gradient updates
+    rgbMatsRef.current.forEach((mat, idx) => {
+      if (!mat) return;
+      if (rgbPreset === "off") {
+        mat.color.set("#2D3542");
+        mat.emissive.set("#000000");
+        mat.emissiveIntensity = 0;
+        return;
+      }
+
+      const phase = reducedMotion ? idx * 0.14 : t * 0.14 + idx * 0.12;
+      if (rgbPreset === "rainbow") {
+        tempColor.setHSL(phase % 1, 0.92, 0.56);
+      } else if (rgbPreset === "ice-blue") {
+        const mix = reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(t * 1.8 + idx);
+        tempColor.set("#00D9FF").lerp(new THREE.Color("#3B82F6"), mix);
+      } else if (rgbPreset === "cyber-purple") {
+        const mix = reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(t * 1.8 + idx);
+        tempColor.set("#A855F7").lerp(new THREE.Color("#EC4899"), mix);
+      } else {
+        const mix = reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(t * 1.8 + idx);
+        tempColor.set("#F97316").lerp(new THREE.Color("#EF4444"), mix);
+      }
+
+      mat.color.copy(tempColor);
+      mat.emissive.copy(tempColor);
+      mat.emissiveIntensity = 1.45;
     });
   });
 
@@ -281,6 +317,19 @@ export function ExplodedComputer({
           <cylinderGeometry args={[0.042, 0.042, 0.09, 12]} />
           <meshStandardMaterial color="#D8DFE8" metalness={0.92} roughness={0.2} />
         </instancedMesh>
+
+        {/* Subtle RGB Motherboard Accent Strip */}
+        <mesh position={[1.45, 0.055, 0.72]}>
+          <boxGeometry args={[0.04, 0.02, 0.95]} />
+          <meshStandardMaterial
+            ref={(el) => {
+              if (el) rgbMatsRef.current[0] = el;
+            }}
+            color="#00D9FF"
+            emissive="#00D9FF"
+            emissiveIntensity={1.4}
+          />
+        </mesh>
 
         {/* Copper / Cyan Bus Traces */}
         {[
@@ -414,15 +463,35 @@ export function ExplodedComputer({
             <meshStandardMaterial color="#1A2029" metalness={0.6} roughness={0.4} />
           </mesh>
         ))}
-        {/* Subtle Cyan Side Accent */}
+        {/* RGB Side Accent & Fan Housing Rings */}
         <mesh position={[0, 0.08, 0.355]}>
-          <boxGeometry args={[0.85, 0.022, 0.012]} />
+          <boxGeometry args={[0.92, 0.024, 0.014]} />
           <meshStandardMaterial
+            ref={(el) => {
+              if (el) rgbMatsRef.current[1] = el;
+            }}
             color="#00D9FF"
             emissive="#00D9FF"
-            emissiveIntensity={1.2}
+            emissiveIntensity={1.4}
           />
         </mesh>
+        {[-0.38, 0.38].map((x, idx) => (
+          <mesh
+            key={idx}
+            position={[x, 0.155, 0]}
+            rotation={[Math.PI / 2, 0, 0]}
+          >
+            <torusGeometry args={[0.255, 0.01, 8, 28]} />
+            <meshStandardMaterial
+              ref={(el) => {
+                if (el) rgbMatsRef.current[2 + idx] = el;
+              }}
+              color="#00D9FF"
+              emissive="#00D9FF"
+              emissiveIntensity={1.3}
+            />
+          </mesh>
+        ))}
       </HardwareComponent>
 
       {/* 4. NVMe M.2 SSD */}
@@ -464,10 +533,17 @@ export function ExplodedComputer({
             <meshStandardMaterial color="#232933" metalness={0.25} roughness={0.62} />
           </mesh>
         ))}
-        {/* Mounting Notch Screw */}
-        <mesh position={[0.44, 0.028, 0]}>
-          <cylinderGeometry args={[0.035, 0.035, 0.025, 14]} />
-          <meshStandardMaterial color="#E2E8F0" metalness={0.95} roughness={0.18} />
+        {/* Subtle RGB SSD Heatsink Accent */}
+        <mesh position={[0.04, 0.045, 0.125]}>
+          <boxGeometry args={[0.56, 0.015, 0.015]} />
+          <meshStandardMaterial
+            ref={(el) => {
+              if (el) rgbMatsRef.current[4] = el;
+            }}
+            color="#00D9FF"
+            emissive="#00D9FF"
+            emissiveIntensity={1.3}
+          />
         </mesh>
       </HardwareComponent>
 
@@ -511,13 +587,16 @@ export function ExplodedComputer({
               <boxGeometry args={[0.074, 0.1, 0.85]} />
               <meshStandardMaterial color="#323B48" metalness={0.78} roughness={0.3} />
             </mesh>
-            {/* Subtle Cyan Diffuser Bar */}
+            {/* Animated RGB Diffuser Bar */}
             <mesh position={[0, 0.185, 0]}>
-              <boxGeometry args={[0.046, 0.025, 1.16]} />
+              <boxGeometry args={[0.046, 0.028, 1.16]} />
               <meshStandardMaterial
+                ref={(el) => {
+                  if (el) rgbMatsRef.current[5 + stickIdx] = el;
+                }}
                 color="#00D9FF"
                 emissive="#00D9FF"
-                emissiveIntensity={1.1}
+                emissiveIntensity={1.4}
               />
             </mesh>
           </group>
@@ -668,6 +747,18 @@ export function ExplodedComputer({
         <mesh position={[0, 0.17, 0]}>
           <boxGeometry args={[0.92, 0.05, 0.92]} />
           <meshStandardMaterial color="#2D3644" metalness={0.75} roughness={0.32} />
+        </mesh>
+        {/* RGB Cooling Block Ring & Fan Housing Accent */}
+        <mesh position={[0, 0.195, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.41, 0.016, 10, 32]} />
+          <meshStandardMaterial
+            ref={(el) => {
+              if (el) rgbMatsRef.current[7] = el;
+            }}
+            color="#00D9FF"
+            emissive="#00D9FF"
+            emissiveIntensity={1.4}
+          />
         </mesh>
         {/* Multi-Blade Cooling Fan */}
         <AxialFan

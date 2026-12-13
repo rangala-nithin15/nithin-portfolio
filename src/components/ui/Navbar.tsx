@@ -21,14 +21,14 @@ export function Navbar({ onOpenQuickView }: NavbarProps) {
   };
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-40 px-4 pt-4 sm:px-6">
+    <header className="fixed top-0 right-0 left-0 z-40 px-3 pt-4 sm:px-6">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015]/92 px-4 py-3 shadow-lg"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-sm border border-[#C0C7D1]/15 bg-[#0D1015]/92 px-3 py-2.5 shadow-lg sm:px-4 sm:py-3"
       >
         <a
           href="#home"
-          className="flex items-center gap-2.5 font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-[0.18em] text-[#F5F5F5] transition-colors hover:text-[#00D9FF]"
+          className="flex shrink-0 items-center gap-1.5 font-[family-name:var(--font-space-grotesk)] text-xs font-bold tracking-[0.08em] text-[#F5F5F5] transition-colors hover:text-[#00D9FF] sm:gap-2.5 sm:text-sm sm:tracking-[0.18em]"
         >
           <span
             aria-hidden="true"
@@ -59,17 +59,18 @@ export function Navbar({ onOpenQuickView }: NavbarProps) {
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <AppearanceMenu />
 
           <button
             type="button"
             onClick={onOpenQuickView}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-[#00D9FF]/40 bg-[#00D9FF]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#00D9FF] transition-colors hover:bg-[#00D9FF]/20 cursor-pointer"
+            aria-label="Recruiter Quick-View"
+            title="Recruiter Quick-View"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border border-[#00D9FF]/40 bg-[#00D9FF]/10 px-2 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#00D9FF] transition-colors hover:bg-[#00D9FF]/20 sm:px-3 cursor-pointer"
           >
-            <Layers className="h-3.5 w-3.5" />
+            <Layers className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">Recruiter Quick-View</span>
-            <span className="sm:hidden">Quick-View</span>
           </button>
 
           <button
@@ -112,6 +113,17 @@ export function Navbar({ onOpenQuickView }: NavbarProps) {
               );
             })}
           </ul>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenQuickView();
+            }}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-sm border border-[#00D9FF]/40 bg-[#00D9FF]/10 px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-[#00D9FF] transition-colors hover:bg-[#00D9FF]/20 cursor-pointer"
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span>Recruiter Quick-View</span>
+          </button>
         </div>
       ) : null}
     </header>

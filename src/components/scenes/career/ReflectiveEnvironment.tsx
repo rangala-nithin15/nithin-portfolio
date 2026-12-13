@@ -16,16 +16,16 @@ export function ReflectiveEnvironment({
 }: ReflectiveEnvironmentProps) {
   return (
     <>
-      <color attach="background" args={["#050608"]} />
-      <fog attach="fog" args={["#050608", 14, 34]} />
-      <StudioEnvironment intensity={0.75} />
+      <color attach="background" args={["#080C14"]} />
+      <fog attach="fog" args={["#080C14", 15, 36]} />
+      <StudioEnvironment intensity={0.82} />
 
       {/* Architectural Studio Lighting */}
-      <ambientLight intensity={0.32} color="#8B95A5" />
+      <ambientLight intensity={0.42} color="#B8C4D4" />
       <directionalLight
         position={[7, 12, 8]}
-        intensity={1.75}
-        color="#F5F5F5"
+        intensity={2.15}
+        color="#FFFDF8"
         castShadow={shadowsEnabled}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
@@ -36,11 +36,16 @@ export function ReflectiveEnvironment({
         shadow-camera-top={10}
         shadow-camera-bottom={-10}
       />
-      {/* Controlled Rim Light */}
+      {/* Controlled Rim & Front-Side Fill */}
       <directionalLight
         position={[-8, 6, -6]}
-        intensity={0.85}
-        color="#C0C7D1"
+        intensity={1.25}
+        color="#DCE8F5"
+      />
+      <directionalLight
+        position={[-4, 4, 8]}
+        intensity={0.75}
+        color="#93C5FD"
       />
 
       {/* Reflective Exhibition Ground Plane */}
@@ -53,9 +58,9 @@ export function ReflectiveEnvironment({
           <planeGeometry args={[42, 28]} />
           {isMobile ? (
             <meshStandardMaterial
-              color="#07090D"
-              metalness={0.72}
-              roughness={0.38}
+              color="#0A0F18"
+              metalness={0.68}
+              roughness={0.4}
               transparent={floorOpacity < 1}
               opacity={floorOpacity}
             />
@@ -64,14 +69,14 @@ export function ReflectiveEnvironment({
               blur={[240, 80]}
               resolution={512}
               mixBlur={0.85}
-              mixStrength={1.25}
-              roughness={0.55}
+              mixStrength={1.05}
+              roughness={0.54}
               depthScale={1.0}
               minDepthThreshold={0.4}
               maxDepthThreshold={1.4}
-              color="#080A0E"
-              metalness={0.75}
-              mirror={0.45}
+              color="#0A0F18"
+              metalness={0.72}
+              mirror={0.42}
             />
           )}
         </mesh>

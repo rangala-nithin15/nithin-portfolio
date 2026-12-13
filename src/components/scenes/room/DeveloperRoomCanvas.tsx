@@ -27,14 +27,18 @@ interface DeveloperRoomCanvasProps {
   inViewport: boolean;
   revealProgress: number;
   selectedHotspot: RoomHotspotId | null;
+  roomLightOn: boolean;
   onSelectHotspot: (id: RoomHotspotId) => void;
+  onToggleRoomLight: () => void;
 }
 
 export function DeveloperRoomCanvas({
   inViewport,
   revealProgress,
   selectedHotspot,
+  roomLightOn,
   onSelectHotspot,
+  onToggleRoomLight,
 }: DeveloperRoomCanvasProps) {
   const [webglSupported] = useState<boolean>(() => isWebGLAvailable());
   const { isMobile, maxDpr, shadowsEnabled } = useDeviceCapabilities();
@@ -63,10 +67,12 @@ export function DeveloperRoomCanvas({
         <DeveloperRoomScene
           revealProgress={revealProgress}
           selectedHotspot={selectedHotspot}
+          roomLightOn={roomLightOn}
           reducedMotion={reducedMotion}
           isMobile={isMobile}
           shadowsEnabled={shadowsEnabled}
           onSelectHotspot={onSelectHotspot}
+          onToggleRoomLight={onToggleRoomLight}
         />
       </Canvas>
     </RoomErrorBoundary>

@@ -8,12 +8,13 @@ import {
   type HardwareComponentId,
 } from "@/data/portfolio";
 import { StudioEnvironment } from "@/components/scenes/StudioEnvironment";
-import { ExplodedComputer } from "./ExplodedComputer";
+import { ExplodedComputer, type RgbPreset } from "./ExplodedComputer";
 
 interface SkillsSceneProps {
   explodeProgress: number;
   selectedId: HardwareComponentId | null;
   showLabels: boolean;
+  rgbPreset: RgbPreset;
   reducedMotion: boolean;
   isMobile: boolean;
   shadowsEnabled: boolean;
@@ -27,6 +28,7 @@ export function SkillsScene({
   explodeProgress,
   selectedId,
   showLabels,
+  rgbPreset,
   reducedMotion,
   isMobile,
   shadowsEnabled,
@@ -127,6 +129,7 @@ export function SkillsScene({
         explodeProgress={explodeProgress}
         selectedId={selectedId}
         showLabels={showLabels}
+        rgbPreset={rgbPreset}
         reducedMotion={reducedMotion}
         shadowsEnabled={shadowsEnabled}
         onSelect={onSelect}

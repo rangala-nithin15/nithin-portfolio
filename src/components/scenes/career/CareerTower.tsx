@@ -26,7 +26,7 @@ function createConcreteTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d");
 
   if (ctx) {
-    ctx.fillStyle = "#141820";
+    ctx.fillStyle = "#E5E7EB";
     ctx.fillRect(0, 0, 256, 256);
 
     for (let i = 0; i < 2400; i++) {
@@ -34,7 +34,7 @@ function createConcreteTexture(): THREE.CanvasTexture {
       const y = (Math.sin(i * 78.233) * 43758.5453) % 1;
       const px = Math.abs(x) * 256;
       const py = Math.abs(y) * 256;
-      const shade = i % 2 === 0 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.16)";
+      const shade = i % 2 === 0 ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.12)";
       ctx.fillStyle = shade;
       ctx.fillRect(px, py, 2, 2);
     }
@@ -115,7 +115,7 @@ export function CareerTower({
 
   return (
     <group position={[milestone.positionX, 0, 0]}>
-      {/* Main Charcoal Concrete Monolith */}
+      {/* Main Architectural Concrete Monolith (Sides & Body) */}
       <mesh
         position={[0, currentHeight / 2, 0]}
         castShadow={shadowsEnabled}
@@ -137,11 +137,24 @@ export function CareerTower({
         <boxGeometry args={[1.9, currentHeight, 2.2]} />
         <meshStandardMaterial
           map={concreteTexture}
-          color={isDimmed ? "#0B0D11" : hovered || isSelected ? "#1B2029" : "#141820"}
-          metalness={0.32}
-          roughness={0.78}
+          color={isDimmed ? "#222A35" : hovered || isSelected ? "#3D4B5C" : "#303B48"}
+          metalness={0.28}
+          roughness={0.72}
         />
       </mesh>
+
+      {/* Distinct Front Architectural Face Panel */}
+      {riseProgress > 0.15 ? (
+        <mesh position={[0, currentHeight / 2, 1.095]} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[1.82, Math.max(0.02, currentHeight - 0.04), 0.03]} />
+          <meshStandardMaterial
+            map={concreteTexture}
+            color={isDimmed ? "#2D3744" : hovered || isSelected ? "#536275" : "#465363"}
+            metalness={0.25}
+            roughness={0.68}
+          />
+        </mesh>
+      ) : null}
 
       {/* Beveled Architectural Top Platform Cap */}
       {riseProgress > 0.15 ? (
@@ -150,18 +163,18 @@ export function CareerTower({
           castShadow={shadowsEnabled}
           receiveShadow={shadowsEnabled}
         >
-          <boxGeometry args={[1.96, 0.05, 2.26]} />
+          <boxGeometry args={[1.98, 0.06, 2.28]} />
           <meshStandardMaterial
-            color={isSelected ? "#26303D" : "#1C222C"}
-            metalness={0.62}
-            roughness={0.42}
+            color={isSelected ? "#8898AA" : "#718091"}
+            metalness={0.55}
+            roughness={0.4}
           />
         </mesh>
       ) : null}
 
       {/* Embedded Illuminated Base Strip */}
       {stripProgress > 0.01 ? (
-        <mesh position={[0, 0.09, 1.105]}>
+        <mesh position={[0, 0.09, 1.115]}>
           <boxGeometry args={[1.76 * stripProgress, 0.045, 0.02]} />
           <meshStandardMaterial
             color={milestone.accentColor}
@@ -173,12 +186,12 @@ export function CareerTower({
 
       {/* Front-Face Architectural Typography */}
       {riseProgress > 0.7 && textProgress > 0.01 ? (
-        <mesh position={[0, currentHeight - 0.52, 1.11]}>
+        <mesh position={[0, currentHeight - 0.52, 1.12]}>
           <planeGeometry args={[1.78, 0.89]} />
           <meshBasicMaterial
             map={textTexture}
             transparent
-            opacity={textProgress * (isDimmed ? 0.45 : 0.98)}
+            opacity={textProgress * (isDimmed ? 0.55 : 0.98)}
           />
         </mesh>
       ) : null}
