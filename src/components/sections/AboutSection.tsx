@@ -92,9 +92,8 @@ export function AboutSection() {
   return (
     <SectionShell
       id="about"
-      eyebrow="01 // Interactive Developer Room"
-      title="About Me"
-      phaseBadge="Phase 2 · 3D Workspace"
+      eyebrow="01 // Developer Workspace"
+      title="ABOUT ME — Developer Workspace"
     >
       <div
         ref={sectionRef}

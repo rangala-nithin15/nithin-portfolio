@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Layers, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PORTFOLIO_DATA } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { AppearanceMenu } from "./AppearanceMenu";
 
 interface NavbarProps {
   onOpenQuickView: () => void;
@@ -59,6 +60,8 @@ export function Navbar({ onOpenQuickView }: NavbarProps) {
         </ul>
 
         <div className="flex items-center gap-2">
+          <AppearanceMenu />
+
           <button
             type="button"
             onClick={onOpenQuickView}

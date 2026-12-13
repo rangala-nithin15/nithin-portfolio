@@ -91,9 +91,8 @@ export function SkillsSection() {
   return (
     <SectionShell
       id="skills"
-      eyebrow="02 // Exploded Computer Architecture"
-      title="Technical Skills"
-      phaseBadge="Phase 2 · Hardware Matrix"
+      eyebrow="02 // Engineering Architecture"
+      title="TECHNICAL SKILLS — Engineering Architecture"
     >
       <div ref={sectionRef} className="space-y-6">
         {/* Wide Cinematic 3D Exploded Computer Architecture */}

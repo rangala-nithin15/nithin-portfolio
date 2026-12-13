@@ -106,9 +106,8 @@ export function ExperienceSection() {
   return (
     <SectionShell
       id="experience"
-      eyebrow="03 // Career Exhibition"
-      title="THE ASCENDING JOURNEY"
-      phaseBadge="Phase 3 · 3D Career Staircase"
+      eyebrow="03 // Career Trajectory"
+      title="EXPERIENCE — The Ascending Journey"
     >
       <div ref={sectionRef} className="space-y-6">
         <p className="-mt-6 max-w-2xl text-sm text-[#8B95A5] sm:text-base">

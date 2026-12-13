@@ -85,7 +85,7 @@ export function ContactSection({
     <SectionShell
       id="contact"
       eyebrow="07 // Communication Station"
-      title="ESTABLISH A CONNECTION"
+      title="CONTACT — Establish a Connection"
     >
       <div ref={sectionRef} className="space-y-6">
         <p className="-mt-6 max-w-2xl text-sm text-[#8B95A5] sm:text-base">

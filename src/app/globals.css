@@ -11,6 +11,8 @@
   --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-inter: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-active-body: var(--font-inter);
+  --font-active-heading: var(--font-space-grotesk);
 }
 
 @theme inline {
@@ -20,8 +22,8 @@
   --color-text-primary: var(--text-primary);
   --color-accent-cyan: var(--accent-cyan);
   --color-text-muted: var(--text-muted);
-  --font-display: var(--font-space-grotesk);
-  --font-sans: var(--font-inter);
+  --font-display: var(--font-active-heading);
+  --font-sans: var(--font-active-body);
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -29,8 +31,46 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  font-size: 16px;
 }
 
+/* Global Font Presets */
+html[data-font="professional"] {
+  --font-active-body: var(--font-inter);
+  --font-active-heading: var(--font-space-grotesk);
+}
+
+html[data-font="modern"] {
+  --font-active-body: var(--font-space-grotesk);
+  --font-active-heading: var(--font-space-grotesk);
+}
+
+html[data-font="classic"] {
+  --font-active-body: Georgia, "Times New Roman", Times, serif;
+  --font-active-heading: Georgia, "Times New Roman", Times, serif;
+}
+
+html[data-font="classic"] h1,
+html[data-font="classic"] h2,
+html[data-font="classic"] h3,
+html[data-font="classic"] h4 {
+  font-family: Georgia, "Times New Roman", Times, serif !important;
+}
+
+/* Global Text Size Scaling (without scaling WebGL canvases) */
+html[data-text-size="100"] {
+  font-size: 16px;
+}
+
+html[data-text-size="115"] {
+  font-size: 18.4px;
+}
+
+html[data-text-size="130"] {
+  font-size: 20.8px;
+}
+
+/* Reduced Motion (OS or User Override) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -45,10 +85,22 @@ html {
   }
 }
 
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-active-body);
   overflow-x: hidden;
 }
 

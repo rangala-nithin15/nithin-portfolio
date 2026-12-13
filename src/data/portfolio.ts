@@ -200,7 +200,7 @@ export const PORTFOLIO_DATA = {
     publicPdfAvailable: false,
     noticeTitle: "Public Resume PDF Unavailable",
     noticeDescription:
-      "The original resume PDF contains private contact information and is not publicly hosted in Phase 1. You can inspect all verified academic, internship, project, and certification details directly via Recruiter Quick-View, or connect via LinkedIn and GitHub.",
+      "The original resume PDF contains private contact information and is not publicly hosted. You can inspect all verified academic, internship, project, and certification details directly via Recruiter Quick-View or Recruiter Mode, or connect via LinkedIn and GitHub.",
   },
   education: {
     institution: "St. Joseph's Institute of Technology, Chennai",

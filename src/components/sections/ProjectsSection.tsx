@@ -254,9 +254,8 @@ export function ProjectsSection() {
   return (
     <SectionShell
       id="projects"
-      eyebrow="04 // Interactive 3D Project Worlds"
-      title="IDEAS INTO REALITY"
-      phaseBadge="Phase 4 · Engineering Simulations"
+      eyebrow="04 // Engineering Simulations"
+      title="PROJECTS — Ideas Into Reality"
     >
       <div ref={sectionRef} className="space-y-6">
         <p className="-mt-6 max-w-2xl text-sm text-[#8B95A5] sm:text-base">

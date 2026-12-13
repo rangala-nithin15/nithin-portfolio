@@ -75,7 +75,7 @@ export function CertificationsSection() {
     <SectionShell
       id="certifications"
       eyebrow="06 // Credentials"
-      title="THE WALL OF CREDENTIALS"
+      title="CERTIFICATIONS — The Wall of Credentials"
     >
       <div ref={sectionRef} className="space-y-6">
         <p className="-mt-6 max-w-2xl text-sm text-[#8B95A5] sm:text-base">

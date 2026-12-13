@@ -68,7 +68,7 @@ export function AchievementsSection() {
     <SectionShell
       id="achievements"
       eyebrow="05 // Recognition"
-      title="THE TROPHY MUSEUM"
+      title="ACHIEVEMENTS — The Trophy Museum"
     >
       <div ref={sectionRef} className="space-y-6">
         <p className="-mt-6 max-w-2xl text-sm text-[#8B95A5] sm:text-base">

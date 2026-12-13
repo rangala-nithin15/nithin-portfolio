@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePreferences } from "@/context/PreferencesContext";
 
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+  const { preferences } = usePreferences();
+  const [osReduced, setOsReduced] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(mediaQuery.matches);
+    const update = () => setOsReduced(mediaQuery.matches);
     update();
 
     mediaQuery.addEventListener("change", update);
     return () => mediaQuery.removeEventListener("change", update);
   }, []);
 
-  return reduced;
+  if (preferences.motion === "reduced") return true;
+  if (preferences.motion === "full") return false;
+  return osReduced;
 }

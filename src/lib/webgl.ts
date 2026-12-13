@@ -14,3 +14,14 @@ export function isWebGLAvailable(): boolean {
     return false;
   }
 }
+
+export function attachContextLossGuard(
+  domElement: HTMLCanvasElement,
+  onLost: () => void
+) {
+  const handleLost = (event: Event) => {
+    event.preventDefault();
+    onLost();
+  };
+  domElement.addEventListener("webglcontextlost", handleLost, false);
+}
