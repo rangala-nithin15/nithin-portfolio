@@ -116,6 +116,62 @@ export interface ProjectWorldMeta {
   accentColor: string;
 }
 
+export type AchievementId =
+  | "sai-ram-symposium"
+  | "hindustan-hackathon"
+  | "sjit-iot"
+  | "jeppiaar-symposium";
+
+export type TrophyType = "gold-cup" | "silver-cup" | "innovation-crystal" | "bronze-cup";
+
+export interface AchievementItem {
+  id: AchievementId;
+  title: string;
+  event: string;
+  position: string;
+  institution: string;
+  date?: string;
+  description: string;
+  relatedProject?: string;
+  trophyType: TrophyType;
+  accentColor: string;
+  positionX: number;
+}
+
+export type CertificationId =
+  | "oracle-ai"
+  | "meta-frontend"
+  | "nptel-dbms"
+  | "nptel-python";
+
+export interface CertificationItem {
+  id: CertificationId;
+  title: string;
+  issuer: string;
+  date?: string;
+  credentialId?: string;
+  verificationUrl?: string;
+  imageAvailable: boolean;
+  imageUrl?: string;
+  subjectArea: string;
+  skills: string[];
+  accentColor: string;
+  positionX: number;
+}
+
+export type ContactChannelId = "github" | "linkedin" | "quickview" | "resume";
+
+export interface ContactChannelItem {
+  id: ContactChannelId;
+  label: string;
+  subtitle: string;
+  description: string;
+  actionLabel: string;
+  href?: string;
+  accentColor: string;
+  positionX: number;
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home", href: "#home" },
   { id: "about", label: "About", href: "#about" },
@@ -687,5 +743,146 @@ export const PROJECT_WORLDS: ProjectWorldMeta[] = [
       "Illustrative demo mappings: exact gesture-to-channel mappings and wireless transport protocol (beyond wireless ESP32 automation) are not specified in the resume. No webcam or physical relay hardware is required.",
     githubProfileUrl: "https://github.com/rangala-nithin15",
     accentColor: "#10B981",
+  },
+];
+
+export const ACHIEVEMENT_ITEMS: AchievementItem[] = [
+  {
+    id: "sai-ram-symposium",
+    title: "1st Place — Symposium",
+    event: "Technical Symposium",
+    position: "1st Place",
+    institution: "Sri Sai Ram College of Engineering",
+    description:
+      "Secured 1st Place at the inter-collegiate technical symposium hosted by Sri Sai Ram College of Engineering.",
+    trophyType: "gold-cup",
+    accentColor: "#E5B84B",
+    positionX: -3.9,
+  },
+  {
+    id: "hindustan-hackathon",
+    title: "2nd Prize — National Hackathon",
+    event: "National-Level Hackathon",
+    position: "2nd Prize",
+    institution: "Hindustan College, Coimbatore",
+    description:
+      "Secured 2nd Prize at a national-level hackathon for designing an AI-powered navigation aid for visually impaired users combining computer vision with ESP32 ultrasonic obstacle detection.",
+    relatedProject: "Blind Navigation System",
+    trophyType: "silver-cup",
+    accentColor: "#D8DFE8",
+    positionX: -1.3,
+  },
+  {
+    id: "sjit-iot",
+    title: "1st Place — IoT Innovation Project",
+    event: "IoT Innovation Project",
+    position: "1st Place",
+    institution: "St. Joseph's Institute of Technology",
+    description:
+      "Awarded 1st Place for IoT Innovation Project at St. Joseph's Institute of Technology, Chennai.",
+    trophyType: "innovation-crystal",
+    accentColor: "#00D9FF",
+    positionX: 1.3,
+  },
+  {
+    id: "jeppiaar-symposium",
+    title: "3rd Place — Symposium",
+    event: "Technical Symposium",
+    position: "3rd Place",
+    institution: "Jeppiaar Institute of Technology",
+    description:
+      "Secured 3rd Place at the technical symposium hosted by Jeppiaar Institute of Technology.",
+    trophyType: "bronze-cup",
+    accentColor: "#CD7F32",
+    positionX: 3.9,
+  },
+];
+
+export const CERTIFICATION_ITEMS: CertificationItem[] = [
+  {
+    id: "oracle-ai",
+    title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+    issuer: "Oracle",
+    date: "2025 (from certification title)",
+    imageAvailable: false,
+    subjectArea: "AI Foundations & Cloud Concepts",
+    skills: ["AI Foundations", "Cloud Concepts"],
+    accentColor: "#00D9FF",
+    positionX: -4.2,
+  },
+  {
+    id: "meta-frontend",
+    title: "Meta Front-End Developer Professional Certificate",
+    issuer: "Coursera",
+    imageAvailable: false,
+    subjectArea: "Front-End Web Development",
+    skills: ["HTML5", "CSS3", "JavaScript", "React.js"],
+    accentColor: "#38BDF8",
+    positionX: -1.4,
+  },
+  {
+    id: "nptel-dbms",
+    title: "NPTEL Elite Certificate — Database Management Systems (DBMS)",
+    issuer: "NPTEL",
+    imageAvailable: false,
+    subjectArea: "Database Management Systems",
+    skills: ["DBMS", "SQL", "MySQL"],
+    accentColor: "#10B981",
+    positionX: 1.4,
+  },
+  {
+    id: "nptel-python",
+    title: "NPTEL Elite Certificate — Python for Data Science",
+    issuer: "NPTEL",
+    imageAvailable: false,
+    subjectArea: "Python & Data Science",
+    skills: ["Python", "Data Science Foundations"],
+    accentColor: "#8B5CF6",
+    positionX: 4.2,
+  },
+];
+
+export const CONTACT_CHANNELS: ContactChannelItem[] = [
+  {
+    id: "github",
+    label: "GitHub",
+    subtitle: "github.com/rangala-nithin15",
+    description:
+      "Explore public source repositories, full-stack web builds, and embedded/computer vision code.",
+    actionLabel: "Open GitHub Profile",
+    href: "https://github.com/rangala-nithin15",
+    accentColor: "#00D9FF",
+    positionX: -2.1,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    subtitle: "linkedin.com/in/rangala-nithin",
+    description:
+      "Connect professionally regarding software engineering internships, entry-level roles, and collaborations.",
+    actionLabel: "Open LinkedIn Profile",
+    href: "https://linkedin.com/in/rangala-nithin",
+    accentColor: "#38BDF8",
+    positionX: -0.7,
+  },
+  {
+    id: "quickview",
+    label: "Recruiter Quick-View",
+    subtitle: "Structured Resume Overview",
+    description:
+      "Inspect verified education, internships, projects, skills, achievements, and certifications in a single accessible drawer.",
+    actionLabel: "Open Recruiter Quick-View",
+    accentColor: "#10B981",
+    positionX: 0.7,
+  },
+  {
+    id: "resume",
+    label: "Resume Status",
+    subtitle: "Public PDF Policy",
+    description:
+      "View the current public resume availability notice (private contact details and raw PDF are withheld for privacy).",
+    actionLabel: "View Resume Notice",
+    accentColor: "#F59E0B",
+    positionX: 2.1,
   },
 ];

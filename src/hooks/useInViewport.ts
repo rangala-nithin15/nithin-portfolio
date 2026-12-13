@@ -28,3 +28,31 @@ export function useInViewport(
 
   return inViewport;
 }
+
+export function useHasEnteredViewport(
+  ref: RefObject<HTMLElement | null>,
+  rootMargin = "700px 0px"
+): boolean {
+  const [hasEntered, setHasEntered] = useState(false);
+
+  useEffect(() => {
+    if (hasEntered) return;
+    const element = ref.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin, threshold: 0.01 }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref, rootMargin, hasEntered]);
+
+  return hasEntered;
+}
